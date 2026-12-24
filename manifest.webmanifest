@@ -1,0 +1,26 @@
+{
+ "name": "আসো সালাত",
+ "short_name": "আসো সালাত",
+ "description": "নামাজের সময়, নিয়ম, সূরা ও দোয়া",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0d1f1e",
+ "theme_color": "#0f6b5c",
+ "lang": "bn",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
