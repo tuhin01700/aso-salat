@@ -60,6 +60,13 @@ summary{font-size:1.05rem}details[open]>summary{color:var(--acc)}
 .tb{width:100%;border-collapse:collapse;font-size:.9rem}.tb th,.tb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tb th{color:var(--mute);font-size:.8rem}.tb tr.td{background:var(--hl);font-weight:700}.tbw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:6px 0}.cg .wh{font-size:.72rem;color:var(--mute);text-align:center}.cg .c{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:56px;padding:2px;text-align:center;position:relative}.cg .c b{display:block;font-size:.95rem}.cg .c i{display:block;font-style:normal;font-size:.64rem;color:var(--acc);line-height:1.2}.cg .c u{display:block;text-decoration:none;font-size:.6rem;color:var(--mute);line-height:1.2}.cg .c.t{border:2px solid var(--acc)}.cg .c.f{background:var(--hl)}.cg .c.e::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .cn{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.cn button{font:inherit;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.evr{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:.92rem}.nlh2{font-weight:700;margin:14px 2px 6px;color:var(--acc)}
+.bt{display:block;width:100%;font:inherit;text-align:center;text-decoration:none;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.bt.pri{background:#0f6b5c;color:#fff;border-color:#0f6b5c}
+.fld{display:block;margin:12px 2px 4px;font-size:.92rem;color:var(--mute)}.inp{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.cmp{position:relative;width:260px;height:260px;margin:26px auto 12px;border:3px solid var(--line);border-radius:50%;background:var(--card)}.cd{position:absolute;inset:0;transition:transform .15s linear}.cd .cn{position:absolute;top:6px;left:50%;transform:translateX(-50%);color:#d33;font-size:1.1rem}.kb{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}.kb span{position:absolute;top:26px;left:-16px;font-size:2rem;line-height:1}.nd{position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:var(--acc);font-size:1.6rem}
+.rzg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.rz{font:inherit;padding:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.rz.on{background:#0f6b5c;color:#fff;border-color:#0f6b5c}
+.qq{font-weight:700;font-size:1.1rem;margin:8px 2px 12px}.qo{display:block;width:100%;font:inherit;text-align:left;padding:12px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.qo.ok{background:#1b7a4a;color:#fff;border-color:#1b7a4a}.qo.no{background:#b3261e;color:#fff;border-color:#b3261e}
+.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lg div{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px 2px}.lg b{display:block;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.7rem;font-weight:400;line-height:1.5}.lg small{color:var(--mute);font-size:.75rem}
+.stx p{margin:0 0 10px}.zr{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
 p.note{font-size:.85rem;color:var(--mute);margin:14px 2px 0}
 </style>
 </head>
@@ -330,6 +337,102 @@ window.addEventListener('hashchange',function(){var h=location.hash;if(h==='#seh
 P.push(['sehri','🌙','সেহরি-ইফতার','আজকের সময় ও রমজানের সূচি',[se]]);
 P.push(['calendar','📅','ক্যালেন্ডার','ইংরেজি, বাংলা ও হিজরি',[ce]]);
 P.push(['days','🗓️','ইসলামিক দিবস','ঈদ, আশুরা, শবে কদর ও আরও',[de]]);
+function xel(h){var d=document.createElement('div');d.innerHTML=h;return d}
+/* ===== কিবলা ===== */
+var QL=[21.4225,39.8262],xqb=null,xaligned=false,xgot=false,xgps=false,xlis=false;
+var xq=xel('<button class="bt pri" id=qgo>📍 আমার লোকেশন দিয়ে কিবলা বের করুন</button><button class=bt id=qcm>🧭 কম্পাস চালু করুন</button><div id=qinfo class=snote></div><div class=cmp><div class=cd id=qdial><b class=cn>উ</b><div class=kb id=qkb><span>🕋</span></div></div><div class=nd>▲</div></div><div id=qmsg class=snote style="text-align:center"></div><div class=snote>কিবলার দিক হিসাব করা হয় আপনার লোকেশন থেকে মক্কার কাবার দিকে। মোবাইলের কম্পাস কাছাকাছি ধাতু, চুম্বক বা কভারের কারণে ভুল দেখাতে পারে। ৮-এর মতো করে ফোন ঘুরিয়ে ক্যালিব্রেট করুন, আর নিশ্চিত হতে মসজিদের মিহরাব বা স্থানীয় আলেমের সাথে মিলিয়ে নিন।</div>');
+var xdial=xq.querySelector('#qdial'),xkb=xq.querySelector('#qkb'),xinfo=xq.querySelector('#qinfo'),xmsg=xq.querySelector('#qmsg');
+function xbear(la1,lo1){var r=Math.PI/180,p1=la1*r,p2=QL[0]*r,dl=(QL[1]-lo1)*r,y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(Math.atan2(y,x)/r+360)%360}
+function xdist(la1,lo1){var r=Math.PI/180,p1=la1*r,p2=QL[0]*r,dp=p2-p1,dl=(QL[1]-lo1)*r,a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+function xqset(la,lo,src){xqb=xbear(la,lo);xkb.style.transform='rotate('+xqb+'deg)';xinfo.innerHTML='<b>'+src+'</b><br>কিবলার দিক: উত্তর থেকে ঘড়ির কাঁটার দিকে <b>'+bn(Math.round(xqb))+'°</b><br>মক্কার দূরত্ব: প্রায় <b>'+bn(Math.round(xdist(la,lo)).toLocaleString('en-US'))+'</b> কিমি'}
+function xqinit(){if(!xgps)xqset(DS[cur].lat,DS[cur].lng,'নির্বাচিত জেলা: '+DS[cur].n)}
+function xori(e){var h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute===true&&e.alpha!=null)h=(360-e.alpha)%360;if(h===null||xqb===null)return;xgot=true;xdial.style.transform='rotate('+(-h)+'deg)';var df=((xqb-h+540)%360)-180,ok=Math.abs(df)<6;if(ok!==xaligned){xaligned=ok;if(ok&&navigator.vibrate){try{navigator.vibrate(60)}catch(e2){}}}xmsg.textContent=ok?'✅ আপনি কিবলার দিকে মুখ করে আছেন':'ফোন সমতলে ধরে ধীরে ঘুরুন। 🕋 চিহ্ন উপরের ▲ বরাবর এলে সেটাই কিবলা।'}
+function xlisten(){if(xlis)return;xlis=true;window.addEventListener('deviceorientationabsolute',xori,true);window.addEventListener('deviceorientation',xori,true);xmsg.textContent='কম্পাস চালু হয়েছে...';setTimeout(function(){if(!xgot)xmsg.textContent='এই ফোনে কম্পাস সেন্সর কাজ করছে না বা অনুমতি দেওয়া হয়নি। ওপরের ডিগ্রি দেখে দিক ঠিক করুন।'},3500)}
+xq.querySelector('#qcm').onclick=function(){var D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(function(r){if(r==='granted')xlisten()}).catch(function(){})}else xlisten()};
+xq.querySelector('#qgo').onclick=function(){if(!navigator.geolocation){xmsg.textContent='এই ফোনে লোকেশন সুবিধা নেই।';return}xmsg.textContent='লোকেশন খোঁজা হচ্ছে...';navigator.geolocation.getCurrentPosition(function(p){xgps=true;xqset(p.coords.latitude,p.coords.longitude,'আপনার বর্তমান লোকেশন');xmsg.textContent='';xlisten()},function(){xmsg.textContent='লোকেশনের অনুমতি পাওয়া যায়নি। নির্বাচিত জেলা অনুযায়ী দিক দেখানো হচ্ছে।'},{enableHighAccuracy:true,timeout:15000})};
+xqinit();
+/* ===== যাকাত ===== */
+var ZF=[['zc','নগদ টাকা ও ব্যাংকে জমা (টাকা)'],['zg','স্বর্ণ (ভরি)'],['zs','রুপা (ভরি)'],['zb','ব্যবসার পণ্য বা মজুত (টাকা)'],['zr','পাওনা টাকা, যা ফেরত পাবেন (টাকা)'],['zd','ঋণ বা দেনা (টাকা)'],['pg','আজকের স্বর্ণের দাম, প্রতি ভরি (টাকা)'],['ps','আজকের রুপার দাম, প্রতি ভরি (টাকা)']];
+var zh='<div class=snote>যাকাতযোগ্য সম্পদ এক চান্দ্র বছর আপনার কাছে থাকলে এবং নিসাব পরিমাণ হলে যাকাত দিতে হয়। এই হিসাবে ১ ভরি = ১১.৬৬৪ গ্রাম ধরা হয়েছে। সোনা-রুপার আজকের দাম নিজে বসাতে হবে, কারণ দাম বদলায়।</div>';
+ZF.forEach(function(f){zh+='<label class=fld>'+f[1]+'</label><input class=inp type=number inputmode=decimal id='+f[0]+'>'});
+zh+='<label class=fld>নিসাবের মাপ</label><select class=inp id=zn><option value=s>রুপার নিসাব (৫২.৫ ভরি)</option><option value=g>স্বর্ণের নিসাব (৭.৫ ভরি)</option></select><button class="bt pri" id=zgo>হিসাব করুন</button><div id=zres></div><div class=snote>এটা সাধারণ হিসাব। আপনার সম্পদের ধরন বিশেষ হলে (শেয়ার, ফান্ড, ভাড়া ইত্যাদি) কোনো নির্ভরযোগ্য আলেমের পরামর্শ নিন। নিসাবের মাপ নিয়ে ফকীহদের মধ্যে মতভেদ আছে; রুপার নিসাব ধরলে সাধারণত যাকাত দেওয়ার সুযোগ বেশি হয়।</div>';
+var xz=xel(zh);
+xz.querySelector('#zgo').onclick=function(){var v=function(id){return parseFloat(xz.querySelector('#'+id).value)||0},res=xz.querySelector('#zres'),pg=v('pg'),ps=v('ps'),useS=xz.querySelector('#zn').value==='s';
+ if((useS&&ps<=0)||(!useS&&pg<=0)){res.innerHTML='<div class=snote style="color:#d33">নিসাব মাপার জন্য সোনা বা রুপার আজকের দাম বসান।</div>';return}
+ var total=v('zc')+v('zg')*pg+v('zs')*ps+v('zb')+v('zr')-v('zd'),nis=useS?52.5*ps:7.5*pg,f=function(n){return bn(Math.round(n).toLocaleString('en-US'))+' টাকা'},ok=total>=nis&&total>0,h='<div class=zr><span>মোট যাকাতযোগ্য সম্পদ (ঋণ বাদে)</span><b>'+f(total)+'</b></div><div class=zr><span>নিসাব ('+(useS?'রুপা':'স্বর্ণ')+')</span><b>'+f(nis)+'</b></div>';
+ h+=ok?'<div class=hnext style="margin-top:12px">আপনার যাকাত: '+f(total*0.025)+'<br><small>(মোট সম্পদের ২.৫%)</small></div>':'<div class=hnext style="margin-top:12px">আপনার সম্পদ নিসাবের কম, তাই যাকাত ফরজ হয়নি।</div>';res.innerHTML=h};
+/* ===== রোজা ট্র্যাকার ===== */
+var re=document.createElement('div');
+function ramInfo(){var st=null,off;for(off=-29;off<=420&&!st;off++){var a=dAt(off),x=hnum(a[0],a[1],a[2]);if(x[1]===9&&x[2]===1)st=a}return st?{st:st,hy:hnum(st[0],st[1],st[2])[0]}:null}
+function buildRoza(){var ri=ramInfo();if(!ri){re.innerHTML='<div class=snote>রমজানের তারিখ পাওয়া যায়নি।</div>';return}
+ var key='roza-'+ri.hy,arr=[],kz=0,i;try{arr=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}try{kz=+localStorage.getItem('roza-kaza')||0}catch(e){}
+ var h='<div class=nlh2>রমজান '+bn(ri.hy)+' হিজরি</div><div class=snote>আনুমানিক শুরু: '+bn(ri.st[2])+' '+GM[ri.st[1]]+' '+bn(ri.st[0])+'। যে দিনের রোজা রেখেছেন সেই ঘরে চাপুন।</div><div class=rzg>';
+ for(i=1;i<=30;i++)h+='<button class="rz'+(arr.indexOf(i)>-1?' on':'')+'" data-d='+i+'>'+bn(i)+'</button>';
+ h+='</div><div class=hnext>রাখা হয়েছে: '+bn(arr.length)+' / ৩০</div><div class=nlh2>কাযা রোজা</div><div class=snote>বাকি থাকা কাযা রোজার সংখ্যা</div><div class=cn style="display:flex;align-items:center;justify-content:center;gap:18px"><button class=bt id=kzm style="width:60px">−</button><b style="font-size:1.6rem">'+bn(kz)+'</b><button class=bt id=kzp style="width:60px">+</button></div><button class=bt id=rzr>এই রমজানের হিসাব মুছুন</button>';
+ re.innerHTML=h;
+ re.querySelectorAll('.rz').forEach(function(b){b.onclick=function(){var d=+b.dataset.d,k=arr.indexOf(d);if(k>-1)arr.splice(k,1);else arr.push(d);try{localStorage.setItem(key,JSON.stringify(arr))}catch(e){}buildRoza()}});
+ re.querySelector('#kzm').onclick=function(){kz=Math.max(0,kz-1);try{localStorage.setItem('roza-kaza',kz)}catch(e){}buildRoza()};
+ re.querySelector('#kzp').onclick=function(){kz++;try{localStorage.setItem('roza-kaza',kz)}catch(e){}buildRoza()};
+ re.querySelector('#rzr').onclick=function(){try{localStorage.removeItem(key)}catch(e){}buildRoza()}}
+buildRoza();
+/* ===== কুইজ ===== */
+var QZ=[
+['ইসলামের স্তম্ভ কয়টি?',['৩টি','৪টি','৫টি','৬টি'],2,'কালেমা, নামাজ, রোজা, যাকাত ও হজ, এই পাঁচটি।'],
+['পবিত্র কুরআনে মোট সূরা কয়টি?',['১১০টি','১১৪টি','১২০টি','১০০টি'],1,'কুরআনে ১১৪টি সূরা আছে।'],
+['প্রথম ওহী কোন সূরার আয়াত দিয়ে শুরু হয়?',['সূরা ফাতিহা','সূরা বাকারা','সূরা আলাক','সূরা মুদ্দাসসির'],2,'সূরা আলাকের প্রথম আয়াতগুলো দিয়ে, "ইকরা" (পড়ুন) শব্দে।'],
+['কুরআনের প্রথম সূরা কোনটি?',['সূরা ইখলাস','সূরা ফাতিহা','সূরা নাস','সূরা বাকারা'],1,'সূরা ফাতিহা কুরআনের শুরুর সূরা।'],
+['দৈনিক ফরজ নামাজ কত ওয়াক্ত?',['৩ ওয়াক্ত','৪ ওয়াক্ত','৫ ওয়াক্ত','৬ ওয়াক্ত'],2,'ফজর, যোহর, আসর, মাগরিব ও ইশা।'],
+['হিজরি সনের কততম মাস রমজান?',['৭ম','৮ম','৯ম','১০ম'],2,'রমজান হিজরি বছরের নবম মাস।'],
+['ঈদুল ফিতর কোন মাসের প্রথম দিনে?',['রমজান','শাওয়াল','জিলহজ','মুহাররম'],1,'রমজানের পর শাওয়াল মাসের ১ তারিখে।'],
+['হজ কোন মাসে অনুষ্ঠিত হয়?',['রমজান','রজব','জিলহজ','শাবান'],2,'জিলহজ মাসের নির্দিষ্ট দিনগুলোতে।'],
+['মুসলমানদের কিবলা কোথায়?',['মদিনার মসজিদে নববী','কাবা শরীফ, মক্কা','বায়তুল মোকাদ্দাস','তূর পাহাড়'],1,'নামাজে সবাই মক্কার কাবা শরীফের দিকে মুখ করে।'],
+['কুরআনের সবচেয়ে বড় সূরা কোনটি?',['সূরা বাকারা','সূরা ইয়াসীন','সূরা কাহফ','সূরা নিসা'],0,'সূরা বাকারা, এতে ২৮৬টি আয়াত।'],
+['সূরা ইখলাসে কয়টি আয়াত?',['৩টি','৪টি','৫টি','৬টি'],1,'সূরা ইখলাসে ৪টি আয়াত।'],
+['সাধারণত যাকাতের হার কত?',['২.৫%','৫%','১০%','২০%'],0,'যাকাতযোগ্য সম্পদের আড়াই শতাংশ।'],
+['নবী মুহাম্মাদ (সা.) কোন শহরে জন্মগ্রহণ করেন?',['মদিনা','তায়েফ','মক্কা','জেদ্দা'],2,'তিনি মক্কায় জন্মগ্রহণ করেন।'],
+['নবীজি (সা.) মক্কা থেকে কোন শহরে হিজরত করেন?',['তায়েফ','মদিনা','কুফা','দামেস্ক'],1,'মক্কা থেকে মদিনায় হিজরত করেন।'],
+['কুরআন কোন ভাষায় নাজিল হয়েছে?',['ফারসি','হিব্রু','আরবি','উর্দু'],2,'কুরআন আরবি ভাষায় নাজিল হয়েছে।'],
+['জুমার নামাজ কোন দিন পড়া হয়?',['বৃহস্পতিবার','শুক্রবার','শনিবার','রবিবার'],1,'প্রতি শুক্রবার যোহরের সময়ে।'],
+['প্রথম মানুষ ও প্রথম নবী কে?',['নূহ (আ.)','ইবরাহীম (আ.)','আদম (আ.)','ইদরীস (আ.)'],2,'আদম (আ.)।'],
+['পবিত্র কুরআন কয়টি পারায় ভাগ করা?',['২০টি','২৫টি','৩০টি','৪০টি'],2,'কুরআনকে ৩০ পারায় ভাগ করা হয়েছে।'],
+['রোজার সময় কখন থেকে কখন পর্যন্ত?',['সূর্যোদয় থেকে সূর্যাস্ত','সুবহে সাদিক থেকে সূর্যাস্ত','ফজরের পর থেকে যোহর','মধ্যরাত থেকে মাগরিব'],1,'সুবহে সাদিক (ফজরের ওয়াক্ত শুরু) থেকে সূর্যাস্ত (মাগরিব) পর্যন্ত।'],
+['"বিসমিল্লাহ"-র অর্থ কী?',['আল্লাহ মহান','আল্লাহর নামে শুরু করছি','সকল প্রশংসা আল্লাহর','আল্লাহ পবিত্র'],1,'বিসমিল্লাহ মানে আল্লাহর নামে (শুরু করছি)।'],
+['নবী নূহ (আ.)-এর সময় কী ঘটেছিল?',['মহাপ্লাবন','আগুনের বৃষ্টি','ভূমিকম্প','দুর্ভিক্ষ'],0,'অবাধ্যদের ওপর মহাপ্লাবন এসেছিল।']
+];
+var xqe=document.createElement('div'),xqi=0,xqs=0,xqx=[];
+function xqstart(){xqx=QZ.slice().sort(function(){return Math.random()-.5}).slice(0,10);xqi=0;xqs=0;xqshow()}
+function xqshow(){if(xqi>=xqx.length){xqe.innerHTML='<div class=evr style="flex-direction:column;text-align:center"><b style="font-size:1.4rem">আপনার স্কোর: '+bn(xqs)+' / '+bn(xqx.length)+'</b><span>'+(xqs>=8?'মাশাআল্লাহ! চমৎকার।':xqs>=5?'ভালো হয়েছে, আরও চেষ্টা করুন।':'আবার চেষ্টা করুন, শেখার সুযোগ আছে।')+'</span></div><button class="bt pri" id=qz2>আবার খেলুন</button>';xqe.querySelector('#qz2').onclick=xqstart;return}
+ var q=xqx[xqi],h='<div class=snote>প্রশ্ন '+bn(xqi+1)+' / '+bn(xqx.length)+'</div><div class=qq>'+q[0]+'</div>';q[1].forEach(function(o,i){h+='<button class=qo data-i='+i+'>'+o+'</button>'});h+='<div id=qx></div>';xqe.innerHTML=h;
+ var done=false,bs=xqe.querySelectorAll('.qo');bs.forEach(function(b){b.onclick=function(){if(done)return;done=true;var i=+b.dataset.i;if(i===q[2]){xqs++;b.classList.add('ok')}else{b.classList.add('no');bs[q[2]].classList.add('ok')}xqe.querySelector('#qx').innerHTML='<div class=snote style="margin:8px 2px">'+q[3]+'</div><button class="bt pri" id=qn>'+(xqi+1>=xqx.length?'ফলাফল দেখুন':'পরের প্রশ্ন')+'</button>';xqe.querySelector('#qn').onclick=function(){xqi++;xqshow()}}})}
+xqstart();
+/* ===== শিশুদের শিক্ষা ===== */
+var LT=[['ا','আলিফ'],['ب','বা'],['ت','তা'],['ث','ছা'],['ج','জীম'],['ح','হা'],['خ','খা'],['د','দাল'],['ذ','যাল'],['ر','রা'],['ز','যা'],['س','সীন'],['ش','শীন'],['ص','সোয়াদ'],['ض','দোয়াদ'],['ط','তোয়া'],['ظ','যোয়া'],['ع','আইন'],['غ','গাইন'],['ف','ফা'],['ق','ক্বাফ'],['ك','কাফ'],['ل','লাম'],['م','মীম'],['ن','নূন'],['و','ওয়াও'],['ه','হা (ছোট)'],['ي','ইয়া']];
+var lh='<div class=lg>';LT.forEach(function(l){lh+='<div><b>'+l[0]+'</b><small>'+l[1]+'</small></div>'});lh+='</div>';
+var xk=xel('<details open><summary>আরবি বর্ণমালা (২৮টি হরফ)</summary><div>'+lh+'</div></details>'+
+'<details><summary>ইসলামের ৫টি স্তম্ভ</summary><div><p>১. কালেমা: আল্লাহ এক, আর মুহাম্মাদ (সা.) তাঁর রাসূল, এটা মেনে নেওয়া।</p><p>২. নামাজ: দিনে পাঁচবার আল্লাহর সামনে দাঁড়ানো।</p><p>৩. রোজা: রমজান মাসে সুবহে সাদিক থেকে সূর্যাস্ত পর্যন্ত না খেয়ে থাকা।</p><p>৪. যাকাত: ধনী মানুষ গরিবদের হক দেওয়া।</p><p>৫. হজ: সামর্থ্য থাকলে জীবনে একবার মক্কায় কাবা শরীফের হজ করা।</p></div></details>'+
+'<details><summary>ঈমানের ৬টি বিষয়</summary><div><p>১. আল্লাহর ওপর ঈমান</p><p>২. ফেরেশতাদের ওপর ঈমান</p><p>৩. আসমানি কিতাবের ওপর ঈমান</p><p>৪. নবী-রাসূলদের ওপর ঈমান</p><p>৫. আখিরাত বা শেষ দিনের ওপর ঈমান</p><p>৬. তাকদীর, অর্থাৎ ভালো-মন্দ আল্লাহর পক্ষ থেকে, তার ওপর ঈমান</p></div></details>'+
+'<details><summary>কুরআনে বর্ণিত ২৫ জন নবীর নাম</summary><div><p>আদম, ইদরীস, নূহ, হূদ, সালিহ, ইবরাহীম, লূত, ইসমাঈল, ইসহাক, ইয়াকুব, ইউসুফ, আইয়ূব, শুআইব, মূসা, হারূন, যুলকিফল, দাউদ, সুলাইমান, ইলিয়াস, আল-ইয়াসা, ইউনুস, যাকারিয়া, ইয়াহইয়া, ঈসা ও মুহাম্মাদ (সা.)। সবার ওপর শান্তি বর্ষিত হোক।</p></div></details>'+
+'<details><summary>ভালো অভ্যাস ও আদব</summary><div><p>• দেখা হলে সালাম দেওয়া: "আস-সালামু আলাইকুম"</p><p>• "বিসমিল্লাহ" বলে ডান হাতে খাওয়া</p><p>• বাবা-মায়ের কথা শোনা ও তাঁদের সেবা করা</p><p>• সবসময় সত্য কথা বলা</p><p>• বড়দের সম্মান ও ছোটদের স্নেহ করা</p><p>• পরিষ্কার-পরিচ্ছন্ন থাকা</p><p>• খাওয়ার পর "আলহামদুলিল্লাহ" বলা</p></div></details>'+
+'<div class=snote style="margin-top:10px">ছোটদের সূরা ও দোয়া মুখস্থ করতে "সূরা" আর "দৈনন্দিন দোয়া" কার্ড দেখুন।</div>');
+/* ===== গল্প ===== */
+var xs=xel('<div class=snote>গল্পগুলো কুরআনে বর্ণিত ঘটনা থেকে সংক্ষেপে নিজের ভাষায় লেখা। বিস্তারিত জানতে বন্ধনীতে দেওয়া সূরা ও নির্ভরযোগ্য বই দেখুন।</div>'+
+'<details open><summary>নবী ইউনুস (আ.) ও মাছের পেট</summary><div class=stx><p>নবী ইউনুস (আ.)-কে আল্লাহ তাঁর কওমের কাছে পাঠিয়েছিলেন। কওম তাঁর কথা না মানায় তিনি অসন্তুষ্ট হয়ে আল্লাহর অনুমতির আগেই সেখান থেকে চলে যান। একটি নৌকায় উঠলে নৌকা ভারী হয়ে গেল। লটারিতে তাঁর নাম এল, তিনি সাগরে পড়ে গেলেন, আর একটি বড় মাছ তাঁকে গিলে ফেলল।</p><p>মাছের পেটের অন্ধকারে তিনি আল্লাহকে ডাকলেন: <b>"লা ইলাহা ইল্লা আন্তা সুবহানাকা ইন্নী কুনতু মিনায যালিমীন"</b> (আপনি ছাড়া কোনো উপাস্য নেই, আপনি পবিত্র, নিশ্চয়ই আমি অন্যায়কারীদের একজন ছিলাম)। আল্লাহ তাঁর দোয়া কবুল করে তাঁকে উদ্ধার করলেন। পরে তাঁর কওম ঈমান আনল। (সূরা আম্বিয়া ৮৭-৮৮, সূরা সাফফাত ১৩৯-১৪৮)</p><p><b>শিক্ষা:</b> বিপদে আল্লাহকে ডাকলে তিনি সাহায্য করেন।</p></div></details>'+
+'<details><summary>নবী ইবরাহীম (আ.) ও আগুন</summary><div class=stx><p>ইবরাহীম (আ.) তাঁর কওমকে বলতেন, যে মূর্তি কথা বলে না, উপকার-ক্ষতিও করতে পারে না, তার পূজা কেন করো? একদিন সবাই বাইরে গেলে তিনি মূর্তিগুলো ভেঙে ফেললেন, শুধু বড়টা রেখে দিলেন। ফিরে এসে তারা জানতে চাইলে তিনি বললেন, বড়টাকেই জিজ্ঞেস করো, যদি কথা বলতে পারে। তারা বলল, এরা তো কথা বলে না। এতে তাদের ভুল পরিষ্কার হলো, কিন্তু তারা জেদ ধরে তাঁকে আগুনে ফেলার সিদ্ধান্ত নিল।</p><p>তখন আল্লাহ আদেশ দিলেন: <b>"হে আগুন! তুমি ইবরাহীমের জন্য শীতল ও নিরাপদ হয়ে যাও।"</b> আগুন তাঁর কোনো ক্ষতি করল না। (সূরা আম্বিয়া ৫১-৭০)</p><p><b>শিক্ষা:</b> আল্লাহর ওপর ভরসা করলে তিনিই রক্ষা করেন।</p></div></details>'+
+'<details><summary>হাতির বাহিনীর ঘটনা</summary><div class=stx><p>নবী মুহাম্মাদ (সা.)-এর জন্মের কাছাকাছি সময়ে ইয়েমেনের শাসক আবরাহা (ইতিহাসের বর্ণনা অনুযায়ী) কাবা ঘর ধ্বংস করতে হাতিসহ বিশাল বাহিনী নিয়ে মক্কার দিকে এল। মক্কার মানুষের তাদের সাথে লড়ার শক্তি ছিল না।</p><p>আল্লাহ ঝাঁকে ঝাঁকে পাখি পাঠালেন। পাখিগুলো পোড়া মাটির ছোট পাথর ছুড়ল, আর পুরো বাহিনী চিবানো ভুসির মতো হয়ে গেল। (সূরা ফীল)</p><p><b>শিক্ষা:</b> আল্লাহর ঘরের হেফাজত আল্লাহই করেন। অহংকারীর শক্তি কিছুই নয়।</p></div></details>'+
+'<details><summary>নবী নূহ (আ.) ও নৌকা</summary><div class=stx><p>নবী নূহ (আ.) অনেক দীর্ঘ সময় ধরে তাঁর কওমকে এক আল্লাহর দিকে ডেকেছেন (কুরআনে এসেছে প্রায় সাড়ে নয়শো বছর, সূরা আনকাবুত ১৪)। খুব অল্প মানুষই ঈমান আনল। আল্লাহ তাঁকে নৌকা বানাতে বললেন। লোকেরা তা দেখে ঠাট্টা করত।</p><p>তারপর মহাপ্লাবন এল। নূহ (আ.) ঈমানদারদের এবং প্রতিটি প্রাণীর এক জোড়া করে নৌকায় তুললেন। যারা অবাধ্য থাকল, তাঁর এক ছেলেসহ, তারা ডুবে গেল। (সূরা হূদ ২৫-৪৮)</p><p><b>শিক্ষা:</b> ধৈর্য ধরে সত্যের দিকে ডাকা, আর আল্লাহর আদেশ মানা।</p></div></details>');
+/* ===== মসজিদ ===== */
+var xm=xel('<div class=snote>কাছের মসজিদ খুঁজতে ইন্টারনেট লাগবে। বোতাম চাপলে গুগল ম্যাপ খুলবে এবং আশপাশের মসজিদ দেখাবে। মসজিদের তথ্য গুগল ম্যাপের, এই অ্যাপের নয়।</div><a class="bt pri" id=mgo target=_blank rel=noopener href="https://www.google.com/maps/search/mosque/">🕌 কাছের মসজিদ খুঁজুন (গুগল ম্যাপ)</a><button class=bt id=mloc>📍 আমার লোকেশন দিয়ে খুঁজুন</button><div id=mmsg class=snote></div>');
+var xmg=xm.querySelector('#mgo'),xmm=xm.querySelector('#mmsg');
+xm.querySelector('#mloc').onclick=function(){if(!navigator.onLine){xmm.textContent='ইন্টারনেট নেই। নেট চালু করে আবার চেষ্টা করুন।';return}if(!navigator.geolocation){xmm.textContent='এই ফোনে লোকেশন সুবিধা নেই।';return}xmm.textContent='লোকেশন খোঁজা হচ্ছে...';navigator.geolocation.getCurrentPosition(function(p){var u='https://www.google.com/maps/search/mosque/@'+p.coords.latitude+','+p.coords.longitude+',15z';xmg.href=u;xmm.textContent='ম্যাপ খুলছে। না খুললে ওপরের বোতাম চাপুন।';window.open(u,'_blank')},function(){xmm.textContent='লোকেশনের অনুমতি পাওয়া যায়নি।'},{timeout:15000})};
+xmg.onclick=function(){if(!navigator.onLine)xmm.textContent='ইন্টারনেট ছাড়া ম্যাপ খুলবে না।'};
+window.addEventListener('hashchange',function(){var h=location.hash;if(h==='#roza')buildRoza();if(h==='#qibla')xqinit()});
+P.push(['qibla','🧭','কিবলা কম্পাস','কিবলার দিক ও মক্কার দূরত্ব',[xq]]);
+P.push(['zakat','💰','যাকাত ক্যালকুলেটর','সম্পদ, নিসাব ও যাকাতের হিসাব',[xz]]);
+P.push(['roza','✅','রোজা ট্র্যাকার','রমজানের রোজা ও কাযা গণনা',[re]]);
+P.push(['quiz','❓','ইসলামিক কুইজ','জ্ঞান যাচাই করুন',[xqe]]);
+P.push(['kids','🧒','শিশুদের ইসলাম শিক্ষা','আরবি হরফ, স্তম্ভ, আদব',[xk]]);
+P.push(['stories','📚','ইসলামিক গল্প','নবীদের ঘটনা',[xs]]);
+P.push(['mosque','📍','মসজিদ লোকেশন','কাছের মসজিদ (গুগল ম্যাপ)',[xm]]);
 var grid=document.createElement('div');grid.className='grid';var PG={};
 P.forEach(function(p){
  var pg=document.createElement('section');pg.className='pg';pg.hidden=true;
