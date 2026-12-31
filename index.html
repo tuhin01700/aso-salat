@@ -457,5 +457,15 @@ document.getElementById("b1").onclick=function(){tab(1)};document.getElementById
 render();setInterval(render,30000);
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
+<style>#hx{margin:0 0 14px;padding:12px;border:1px solid rgba(78,195,167,.3);border-radius:18px;grid-column:1/-1}#hx select{width:100%;padding:10px;border-radius:10px;font:inherit;margin-bottom:8px;background:#142b27;color:#e8f3f0;border:1px solid #2a4a43}#hx .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#hx .c{padding:8px;border-radius:12px;background:rgba(78,195,167,.12);text-align:center}#hx .c b{display:block;font-size:1.25em}#hx .on{outline:2px solid #4ec3a7}#hx .w{margin-top:8px;padding:9px;border-radius:12px;border:1px solid #c96a6a;text-align:center}#hx i{font-style:normal;font-size:.7em}</style>
+<script>(function(){var gr=document.querySelector('.grid'),src=document.querySelector('#d');if(!gr||!src)return;
+var box=document.createElement('div');box.id='hx';var sel=src.cloneNode(true);sel.removeAttribute('id');sel.setAttribute('aria-label','জেলা');var body=document.createElement('div');box.append(sel,body);gr.parentNode.insertBefore(box,gr);
+sel.onchange=function(){src.selectedIndex=sel.selectedIndex;src.dispatchEvent(new Event('change'));draw()};
+function draw(){sel.selectedIndex=src.selectedIndex;var n=new Date(),t=calc(n.getFullYear(),n.getMonth(),n.getDate(),DS[cur].lat,DS[cur].lng),h=n.getHours()+n.getMinutes()/60,set=t.maghrib-4/60,noon=t.dhuhr-0.0333;
+var now=h>=t.fajr&&h<t.sunrise?0:h>=t.dhuhr&&h<t.asr?1:h>=t.asr&&h<set?2:h>=t.maghrib&&h<t.isha?3:(h>=t.isha||h<t.fajr)?4:-1;
+function c(a,v,on){return '<div class="c'+(on?' on':'')+'">'+a+'<b>'+fmt(v)+'</b></div>'}
+var F=[[t.sunrise,t.sunrise+.25],[noon-1/12,noon],[set-.25,set]],live=F.filter(function(x){return h>=x[0]&&h<x[1]})[0];
+body.innerHTML='<div class="g">'+c('সূর্যোদয়',t.sunrise)+c('সূর্যাস্ত',set)+c('ফজর',t.fajr,now===0)+c('যোহর',t.dhuhr,now===1)+c('আসর',t.asr,now===2)+c('মাগরিব',t.maghrib,now===3)+c('ইশা',t.isha,now===4)+c('সেহরি শেষ',t.fajr-9/60)+c('ইফতার',t.maghrib)+'</div><div class="w">'+(live?'⛔ এখন নিষিদ্ধ সময়: '+fmt(live[0])+' – '+fmt(live[1]):'নিষিদ্ধ সময় (আনুমানিক): '+F.map(function(x){return fmt(x[0])+' – '+fmt(x[1])}).join(', '))+'</div>'}
+draw();setInterval(draw,30000);src.addEventListener('change',draw)})();</script>
 </body>
 </html>
